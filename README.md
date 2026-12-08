@@ -22,10 +22,11 @@ The site is designed for Debian 13 (Trixie) or later (Python 3.13 or later is re
 * python3-venv
 * uwsgi
 * uwsgi-plugin-python3
+* fail2ban (recommended, protects the login forms against brute force)
 * logrotate (recommended, rotates the log files)
 
 ``` bash
-apt install --no-install-recommends git nginx ssl-cert python3 python3-venv uwsgi uwsgi-plugin-python3 logrotate
+apt install --no-install-recommends git nginx ssl-cert python3 python3-venv uwsgi uwsgi-plugin-python3 fail2ban logrotate
 ```
 
 ## Installation on Debian/Ubuntu
@@ -45,7 +46,7 @@ The setup script must be run as root. It:
 * installs the Python package in a virtual env (`/opt/simple-order/venv`);
 * generates the settings file `/opt/simple-order/data/private/settings_override.py` with a random `SECRET_KEY` (if not already defined);
 * backs up the database and applies the database migrations;
-* configures Nginx and logrotate;
+* configures Nginx, fail2ban and logrotate;
 * installs and starts the `simple-order` systemd service.
 
 ### Update
@@ -128,9 +129,18 @@ The database file is copied in `/opt/simple-order/data/private/dbdumps` (the 5 m
 The log files are in `/opt/simple-order/data/tmp`:
 
 * `uwsgi.log`: uWSGI server;
-* `django.log`: Django messages and errors.
+* `django.log`: Django messages and errors;
+* `auth.log`: login attempts (read by fail2ban).
 
 They are rotated weekly by logrotate (8 archives kept).
+
+### Brute force protection
+
+Fail2ban bans for 1 hour the IP addresses with 5 failed logins within 10 minutes (on the site login form or on the Django admin login form). To see the banned addresses:
+
+``` bash
+fail2ban-client status simple-order
+```
 
 ## Development
 

@@ -181,6 +181,10 @@ LOGGING = {
             '()': 'django.utils.log.ServerFormatter',
             'format': '%(asctime)s %(module)s %(levelname)s %(message)s',
         },
+        'auth': {
+            # Keep this format in sync with deployment/fail2ban/filter.d/simple-order.conf
+            'format': '%(asctime)s %(levelname)s %(message)s',
+        },
     },
     'filters': {
         'require_debug_false': {
@@ -203,6 +207,11 @@ LOGGING = {
             'formatter': 'verbose',
             'filename': str(TMP_DIR / 'django.log'),
         },
+        'auth_log_file': {
+            'class': 'logging.FileHandler',
+            'formatter': 'auth',
+            'filename': str(TMP_DIR / 'auth.log'),
+        },
     },
     'loggers': {
         'django': {
@@ -217,6 +226,12 @@ LOGGING = {
             # Requests with an unknown host (bots scanning IP addresses for example)
             # are only written in the log file: no email is sent to the admins.
             'handlers': ['django_log_file'],
+            'propagate': False,
+        },
+        'simple_order.auth': {
+            # Authentication events, used by fail2ban
+            'handlers': ['auth_log_file'],
+            'level': 'INFO',
             'propagate': False,
         },
     },

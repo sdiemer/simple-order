@@ -52,6 +52,22 @@ chmod 700 /opt/simple-order/data/private
 /opt/simple-order/venv/bin/simple-order-control manage dump
 /opt/simple-order/venv/bin/simple-order-control manage migrate
 
+# Fail2ban (protection of the login forms against brute force)
+# The log file must exist before fail2ban loads the jail.
+install -d -o simple-order -g simple-order /opt/simple-order/data/tmp
+if ! test -f /opt/simple-order/data/tmp/auth.log; then
+	install -o simple-order -g simple-order -m 640 /dev/null /opt/simple-order/data/tmp/auth.log
+fi
+if command -v fail2ban-client >/dev/null; then
+	ln -sfn /opt/simple-order/repo/deployment/fail2ban/filter.d/simple-order.conf /etc/fail2ban/filter.d/simple-order.conf
+	ln -sfn /opt/simple-order/repo/deployment/fail2ban/jail.d/simple-order.conf /etc/fail2ban/jail.d/simple-order.conf
+	systemctl enable fail2ban
+	# Reload the configuration if fail2ban is running, start it otherwise
+	systemctl reload-or-restart fail2ban
+else
+	echo -e "    \033[93m[WARNING]\033[0m fail2ban is not installed: the login forms are not protected against brute force."
+fi
+
 # Logrotate (logrotate ignores configuration files not owned by root or writable by others)
 if test -d /etc/logrotate.d; then
 	install -o root -g root -m 644 /opt/simple-order/repo/deployment/logrotate.conf /etc/logrotate.d/simple-order
