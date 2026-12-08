@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.contrib import admin
+from django.contrib.auth import views as auth_views
 from django.urls import include, re_path
 from django.views.generic import RedirectView, TemplateView
 from django.views.static import serve
@@ -8,7 +9,10 @@ admin.autodiscover()
 
 urlpatterns = [
     # Authentication
-    re_path(r'^', include('django.contrib.auth.urls')),
+    # Only login and logout are exposed: password reset is not configured (no email
+    # templates) and passwords can be changed in the Django admin.
+    re_path(r'^login/$', auth_views.LoginView.as_view(), name='login'),
+    re_path(r'^logout/$', auth_views.LogoutView.as_view(), name='logout'),
     # Base app
     re_path(r'^', include('simple_order.base.urls')),
     # media serving

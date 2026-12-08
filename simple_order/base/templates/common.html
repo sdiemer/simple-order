@@ -1,7 +1,7 @@
 {% extends "base.html" %}{% load i18n %}{% load static %}
 
 {% block head %}
-	<link rel="stylesheet" type="text/css" href="{% static 'simple_order/css/structure.css' %}?_=1"/>
+	<link rel="stylesheet" type="text/css" href="{% static 'simple_order/css/structure.css' %}?_=2"/>
 	<link rel="stylesheet" type="text/css" href="{% static 'simple_order/css/print.css' %}?_=1" media="print"/>
 
 	<script type="text/javascript" src="{% static 'simple_order/js/clock.js' %}?_=1"></script>
@@ -31,10 +31,12 @@
 	<aside>
 		<div class="account">
 			{% if user.is_authenticated %}
-				<a class="logout" href="{% url 'logout' %}">
-					<span>Connecté en tant que {{ user.username }}</span>
-					<span>Déconnexion</span>
-				</a>
+				<form method="post" action="{% url 'logout' %}">{% csrf_token %}
+					<button class="logout" type="submit">
+						<span>Connecté en tant que {{ user.username }}</span>
+						<span>Déconnexion</span>
+					</button>
+				</form>
 			{% else %}
 				<a class="login" href="{% url 'login' %}">
 					<span>Se connecter</span>

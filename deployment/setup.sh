@@ -25,7 +25,8 @@ if ! test -d /opt/simple-order/venv; then
 	python3 -m venv /opt/simple-order/venv
 fi
 /opt/simple-order/venv/bin/pip install --no-cache-dir --upgrade pip setuptools wheel
-/opt/simple-order/venv/bin/pip install --no-cache-dir --editable '.'
+# Eager upgrade to get security fixes of dependencies (within the ranges of pyproject.toml)
+/opt/simple-order/venv/bin/pip install --no-cache-dir --upgrade --upgrade-strategy eager --editable '.'
 
 # Main entry point
 ln -sfn /opt/simple-order/venv/bin/simple-order-control /usr/local/bin/simple-order-control
@@ -56,7 +57,9 @@ ln -sfn /opt/simple-order/repo/deployment/simple-order.service /lib/systemd/syst
 systemctl enable simple-order
 systemctl restart simple-order
 
-# Nginx configuration link
+# Nginx configuration
+# Nginx must be in the simple-order group to access the uWSGI socket
+usermod -aG simple-order www-data
 site_domain=$(grep SITE_DOMAIN /opt/simple-order/data/private/settings_override.py | awk '{print $2}' FS='=' | tr -d "' \"")
 sed -i "s/server_name vhost-domain;/server_name ${site_domain};/g" /opt/simple-order/repo/deployment/nginx.conf
 ln -sfn /opt/simple-order/repo/deployment/nginx.conf /etc/nginx/sites-available/simple-order.conf

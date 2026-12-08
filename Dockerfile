@@ -31,6 +31,8 @@ ARG USER_GID
 RUN groupadd --gid ${USER_GID} simple-order
 RUN useradd --uid ${USER_UID} --gid ${USER_GID} --system --shell /usr/sbin/nologin --home /opt/simple-order/data simple-order
 RUN echo "simple-order ALL=(ALL) NOPASSWD: ALL" >> /etc/sudoers
+# Nginx must be in the simple-order group to access the uWSGI socket
+RUN usermod -aG simple-order www-data
 
 USER simple-order
 EXPOSE 443

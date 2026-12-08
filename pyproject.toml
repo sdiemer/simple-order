@@ -5,7 +5,7 @@ requires = ["setuptools>=77.0"]
 [project]
 name = "simple-order"
 description = "Simple web site to manage orders without handling payment."
-version = "2.0"
+dynamic = ["version"]
 authors = [{name = "Stéphane Diemer"}]
 license = "LGPL-3.0-only"
 license-files = ["LICENSE"]
@@ -13,22 +13,25 @@ readme = "README.md"
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Environment :: Web Environment",
+  "Framework :: Django",
+  "Framework :: Django :: 6.1",
   "Intended Audience :: Developers",
   "Operating System :: OS Independent",
   "Programming Language :: Python",
   "Programming Language :: Python :: 3 :: Only",
   "Topic :: Internet :: WWW/HTTP",
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 dependencies = [
-  "django >= 5.2, < 5.3",
-  "django-debug-toolbar >= 5.2, < 5.3",
-  "django-web-utils @ git+https://github.com/UbiCastTeam/django-web-utils.git",
+  "django >= 6.1, < 6.2",
+  "django-web-utils @ git+https://github.com/UbiCastTeam/django-web-utils.git@v28.0",
 ]
 
 [project.optional-dependencies]
 dev = [
+  "django-debug-toolbar >= 9.0, < 10",
   "mypy",
+  "pip-audit",
   "ruff",
   "vulture",
 ]
@@ -41,8 +44,17 @@ django-manage = "simple_order.scripts.manage:main"
 Repository = "https://github.com/sdiemer/simple-order"
 
 [tool.setuptools]
-packages = ["simple_order"]
 include-package-data = false
+
+[tool.setuptools.dynamic]
+version = {attr = "simple_order.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["simple_order*"]
+
+[tool.setuptools.package-data]
+"simple_order" = ["static/**/*"]
+"simple_order.base" = ["templates/**/*"]
 
 [tool.ruff]
 line-length = 120
