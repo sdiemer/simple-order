@@ -51,6 +51,7 @@ version = {attr = "simple_order.__version__"}
 
 [tool.setuptools.packages.find]
 include = ["simple_order*"]
+exclude = ["simple_order.tests*"]
 
 [tool.setuptools.package-data]
 "simple_order" = ["static/**/*"]

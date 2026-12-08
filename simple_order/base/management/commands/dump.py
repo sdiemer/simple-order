@@ -51,7 +51,7 @@ class Command(BaseCommand):
         removed = 0
         if dumps:
             dumps.sort()
-            while len(dumps) >= options['max_dumps']:
+            while len(dumps) > options['max_dumps']:
                 path = dumps.pop(0)[1]
                 self.stdout.write(f'Removing old database dump "{path}".')
                 path.unlink()
