@@ -111,6 +111,7 @@ def delivery(request, pk=None):
     })
 
 
+@login_required
 def delivery_summary(request, pk):
     delivery = get_object_or_404(models.Delivery, id=pk)
 
@@ -139,6 +140,7 @@ def delivery_summary(request, pk):
     })
 
 
+@login_required
 def delivery_details(request, pk):
     delivery = get_object_or_404(models.Delivery, id=pk) if pk else None
 

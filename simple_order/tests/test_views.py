@@ -62,6 +62,8 @@ class AccessControlTests(TestCase):
         for url in (
             '/commandes/', '/commandes/ajouter/', '/clients/', '/clients/ajouter/',
             '/produits/', '/produits/ajouter/', '/livraisons/', '/livraisons/ajouter/',
+            '/livraisons/1/', '/livraisons/1/recapitulatif/', '/livraisons/1/details/',
+            '/commandes/1/', '/commandes/1/facture/',
         ):
             with self.subTest(url=url):
                 response = self.client.get(url)
