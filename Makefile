@@ -24,7 +24,7 @@ lint:
 	${DOCKER_RUN} ${DOCKER_IMAGE} lint_local
 
 lint_local:
-	flake8 simple_order
+	ruff check simple_order
 
 typing:
 	${DOCKER_RUN} ${DOCKER_IMAGE} typing_local
