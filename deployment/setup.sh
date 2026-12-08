@@ -52,6 +52,13 @@ chmod 700 /opt/simple-order/data/private
 /opt/simple-order/venv/bin/simple-order-control manage dump
 /opt/simple-order/venv/bin/simple-order-control manage migrate
 
+# Logrotate (logrotate ignores configuration files not owned by root or writable by others)
+if test -d /etc/logrotate.d; then
+	install -o root -g root -m 644 /opt/simple-order/repo/deployment/logrotate.conf /etc/logrotate.d/simple-order
+else
+	echo -e "    \033[93m[WARNING]\033[0m logrotate is not installed: the log files will not be rotated."
+fi
+
 # Systemd service
 ln -sfn /opt/simple-order/repo/deployment/simple-order.service /lib/systemd/system/simple-order.service
 systemctl enable simple-order

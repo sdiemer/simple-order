@@ -6,6 +6,7 @@ Simple web site to manage orders without handling payment.
 
 * uwsgi
 * uwsgi-plugin-python3
+* logrotate (recommended, rotates the log files)
 
 ## Installation on Debian/Ubuntu
 
