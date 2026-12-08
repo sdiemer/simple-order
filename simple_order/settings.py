@@ -51,7 +51,7 @@ TEST_RUNNER = 'django.test.runner.DiscoverRunner'
 SITE_DOMAIN = 'localhost'
 ALLOWED_HOSTS = []
 
-# Deployment checks (manage.py check --deploy) intentionally ignored:
+# Deployment checks (django-admin check --deploy) intentionally ignored:
 # - security.W004: HSTS is not enabled by default (see SECURE_HSTS_SECONDS below).
 # - security.W008: the redirection from HTTP to HTTPS is done by Nginx.
 SILENCED_SYSTEM_CHECKS = ['security.W004', 'security.W008']

@@ -44,14 +44,14 @@ test:
 	${DOCKER_RUN} ${DOCKER_IMAGE} test_local
 
 test_local:
-	django-manage test simple_order --settings=simple_order.tests.settings
+	django-admin test simple_order --settings=simple_order.tests.settings
 
 check_deploy:
 	${DOCKER_RUN} ${DOCKER_IMAGE} check_deploy_local
 
 check_deploy_local:
 	# Check production settings (with the tests settings to use a temporary data dir)
-	django-manage check --deploy --fail-level WARNING --settings=simple_order.tests.settings
+	django-admin check --deploy --fail-level WARNING --settings=simple_order.tests.settings
 
 audit:
 	${DOCKER_RUN} ${DOCKER_IMAGE} audit_local
@@ -109,4 +109,4 @@ django_shell:check_settings
 	${DOCKER_RUN} -it ${DOCKER_IMAGE} django_shell_local
 
 django_shell_local:
-	django-manage shell
+	django-admin shell --settings=simple_order.settings

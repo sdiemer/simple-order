@@ -2,7 +2,7 @@
 Settings for unit tests.
 
 A temporary data dir is used instead of /opt/simple-order/data.
-Usage: django-manage test simple_order --settings=simple_order.tests.settings
+Usage: django-admin test simple_order --settings=simple_order.tests.settings
 """
 import atexit
 import os

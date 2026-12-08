@@ -38,7 +38,6 @@ dev = [
 
 [project.scripts]
 simple-order-control = "simple_order.scripts.control:main"
-django-manage = "simple_order.scripts.manage:main"
 
 [project.urls]
 Repository = "https://github.com/sdiemer/simple-order"
