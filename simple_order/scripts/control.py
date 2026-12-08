@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-'''
+"""
 Script to control simple-order server.
-'''
-from pathlib import Path
+"""
 import argparse
 import datetime
 import os
+from pathlib import Path
 import subprocess
 import sys
-
 
 USER = 'simple-order'
 OPT_DIR = Path('/opt/simple-order')

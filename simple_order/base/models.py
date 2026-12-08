@@ -11,7 +11,7 @@ def phone_validator(val):
 
 
 class BaseModel(dj_models.Model):
-    add_date = dj_models.DateTimeField('date d\'ajout', auto_now_add=True)
+    add_date = dj_models.DateTimeField("date d'ajout", auto_now_add=True)
     mod_date = dj_models.DateTimeField('date de modification', auto_now=True)
 
     class Meta:

@@ -1,9 +1,9 @@
-'''
+"""
 Command to create a backup of the database file.
-'''
+"""
 import datetime
-import shutil
 from pathlib import Path
+import shutil
 
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError

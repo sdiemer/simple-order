@@ -2,7 +2,6 @@ from django.urls import re_path
 
 from simple_order.base import views
 
-
 urlpatterns = [
     re_path(r'^get_ip/$', views.get_ip, name='get_ip'),
     re_path(r'^clients/$', views.customers, name='customers'),

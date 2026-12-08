@@ -5,16 +5,16 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse, HttpResponseRedirect
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import get_object_or_404, render
 
-from simple_order.base import models, forms
+from simple_order.base import forms, models
 
 logger = logging.getLogger(__name__)
 
 
 def _process_form(request, form_class, instance):
     if request.method == 'DELETE' and instance:
-        logger.info(f'User {request.user} deleted {instance}.')
+        logger.info('User %s deleted %s.', request.user, instance)
         instance.delete()
         return HttpResponseRedirect(request.path.rsplit('/', 1)[0])
 
@@ -25,13 +25,13 @@ def _process_form(request, form_class, instance):
         else:
             new_instance = form.save()
             if instance:
-                logger.info(f'User {request.user} has modified {new_instance}.')
+                logger.info('User %s has modified %s.', request.user, new_instance)
             else:
-                logger.info(f'User {request.user} has added {new_instance}.')
+                logger.info('User %s has added %s.', request.user, new_instance)
             if form.has_changed():
                 messages.success(request, 'Modifications sauvegardées.')
             else:
-                messages.info(request, 'Aucune modfication n\'a été faite.')
+                messages.info(request, "Aucune modfication n'a été faite.")
             return HttpResponseRedirect(new_instance.get_section_url())
     else:
         form = form_class(instance=instance)
@@ -160,7 +160,7 @@ def orders(request):
             try:
                 dlv_date = datetime.datetime.strptime(request.GET['date'], '%Y-%m-%d').date()
             except Exception as e:
-                logger.debug(f'Date conversion failed in {request.path}: {e}')
+                logger.debug('Date conversion failed in %s: %s', request.path, e)
             else:
                 for dlv in deliveries:
                     if dlv.delivery_date == dlv_date:

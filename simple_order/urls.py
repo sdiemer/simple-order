@@ -1,10 +1,8 @@
 from django.conf import settings
-from django.urls import include, re_path
 from django.contrib import admin
-from django.views.generic import RedirectView
-from django.views.generic import TemplateView
+from django.urls import include, re_path
+from django.views.generic import RedirectView, TemplateView
 from django.views.static import serve
-
 
 admin.autodiscover()
 
